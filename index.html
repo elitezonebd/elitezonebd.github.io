@@ -245,7 +245,7 @@ h1{letter-spacing:-1px}
 <div class="download">
 <h2>Get Ready for Elite Zone</h2>
 <p>Download Elite Zone APK and start your experience.</p>
-<a href="ElitePlayBD.apk" class="btn" download="ElitePlayBD.apk">Download APK ↓</a>
+<a id="apkDownloadBtn" href="ElitePlayBD.apk" class="btn" download="ElitePlayBD.apk">Download APK ↓</a>
 </div>
 </div>
 </section>
@@ -272,6 +272,16 @@ link.addEventListener("click",()=>{
 document.querySelector(".navlinks").classList.remove("show");
 });
 });
+(function(){
+const btn=document.getElementById("apkDownloadBtn");
+if(!btn)return;
+let locked=false;
+btn.addEventListener("click",function(e){
+if(locked){e.preventDefault();return;}
+locked=true;
+setTimeout(()=>{locked=false;},3000);
+});
+})();
 </script>
 </body>
 </html>
