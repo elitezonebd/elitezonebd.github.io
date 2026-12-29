@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#101713">
 <title>Elite Zone | Gaming Platform</title>
 <meta name="description" content="Elite Zone - Your gaming destination.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -13,8 +16,9 @@
 --cyan:#5debd0;--white:#f5f8f5;--muted:#a7b4aa;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+section[id]{scroll-margin-top:88px}
+body{font-family:"Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
 a{text-decoration:none;color:inherit}
 .container{width:90%;max-width:1150px;margin:auto}
 header{position:sticky;top:0;background:#101713f5;border-bottom:1px solid #ffffff15;z-index:10}
@@ -23,8 +27,8 @@ nav{height:75px;display:flex;justify-content:space-between;align-items:center}
 .logo span{color:var(--green)}
 .navlinks{display:flex;gap:22px;align-items:center}
 .navlinks a{font-size:14px;color:var(--muted)}
-.navlinks a:hover{color:var(--green)}
-.menu{display:none;background:none;color:white;border:0;font-size:28px}
+.navlinks a:hover,.navlinks a:focus-visible{color:var(--green);outline:none}
+.menu{display:none;background:none;color:white;border:0;font-size:28px;cursor:pointer}
 .btn{display:inline-block;padding:13px 22px;border-radius:9px;background:var(--green);color:#14200e;font-weight:bold;border:0;cursor:pointer}
 .outline{background:transparent;color:white;border:1px solid #667568}
 .hero{padding:90px 0 65px}
@@ -76,7 +80,8 @@ summary{cursor:pointer;font-weight:bold}
 details p{padding-top:12px;color:var(--muted);font-size:14px}
 .download{background:#1b2920;border:1px solid #b6ff5c40;border-radius:20px;text-align:center;padding:55px 20px}
 .download-logo{width:150px;height:150px;object-fit:contain;border-radius:50%;margin:0 auto 20px;display:block}
-.download p{color:var(--muted);margin:12px 0 22px}
+.download p{color:var(--muted);max-width:540px;margin:12px auto 22px}
+.download-status{margin-top:12px;font-size:13px;color:var(--cyan);min-height:20px}
 #downloadBtn.is-downloading{opacity:.65;pointer-events:none;cursor:wait}
 footer{padding:45px 0 20px;border-top:1px solid #ffffff15;margin-top:60px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
@@ -87,7 +92,7 @@ footer a{display:block;margin:8px 0}
 
 @media(max-width:750px){
 .menu{display:block}
-.navlinks{display:none;position:absolute;top:75px;left:0;width:100%;background:#101713;padding:20px;flex-direction:column;align-items:flex-start}
+.navlinks{display:none;position:absolute;top:75px;left:0;width:100%;background:#101713;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #ffffff15}
 .navlinks.show{display:flex}
 .hero{padding:60px 0 40px}
 .hero-grid,.preview{grid-template-columns:1fr}
@@ -107,10 +112,10 @@ h1{letter-spacing:-1px}
 
 <header>
 <div class="container">
-<nav>
+<nav aria-label="Primary Navigation">
 <a class="logo" href="#home">ELITE <span>ZONE.</span></a>
-<button class="menu" type="button" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('show')">☰</button>
-<div class="navlinks">
+<button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+<div class="navlinks" id="primaryNav">
 <a href="#home">Home</a>
 <a href="#features">Features</a>
 <a href="#tournament">Tournament</a>
@@ -176,7 +181,7 @@ h1{letter-spacing:-1px}
 <p>Elite Zone ব্যবহার শুরু করার সহজ ধাপ।</p>
 </div>
 <div class="steps">
-<div class="step"><div class="number">1</div><div><h3>Download</h3><p>অ্যাপটি প্রকাশিত হলে ডাউনলোড করুন।</p></div></div>
+<div class="step"><div class="number">1</div><div><h3>Download</h3><p>নিচের ডাউনলোড সেকশন থেকে APK ফাইলটি ডাউনলোড করুন।</p></div></div>
 <div class="step"><div class="number">2</div><div><h3>Create Account</h3><p>আপনার প্রয়োজনীয় তথ্য দিয়ে অ্যাকাউন্ট তৈরি করুন।</p></div></div>
 <div class="step"><div class="number">3</div><div><h3>Explore</h3><p>হোম পেজ থেকে উপলব্ধ ফিচারগুলো ব্যবহার করুন।</p></div></div>
 </div>
@@ -238,8 +243,8 @@ h1{letter-spacing:-1px}
 </div>
 <div class="faq">
 <details><summary>Elite Zone কী?</summary><p>Elite Zone একটি গেমিং প্ল্যাটফর্মের ওয়েবসাইট।</p></details>
-<details><summary>কীভাবে অ্যাকাউন্ট তৈরি করব?</summary><p>অ্যাপ প্রকাশিত হলে অ্যাপের Registration অপশন থেকে অ্যাকাউন্ট তৈরি করতে পারবেন।</p></details>
-<details><summary>অ্যাপটি কি ডাউনলোড করা যাবে?</summary><p>অ্যাপের APK প্রকাশ করা হলে এই পেজ থেকে ডাউনলোড লিংক দেওয়া হবে।</p></details>
+<details><summary>কীভাবে অ্যাকাউন্ট তৈরি করব?</summary><p>অ্যাপ ইনস্টল করার পর Registration অপশন থেকে অ্যাকাউন্ট তৈরি করতে পারবেন।</p></details>
+<details><summary>অ্যাপটি কি ডাউনলোড করা যাবে?</summary><p>হ্যাঁ, এই পেজের Download সেকশন থেকে ElitePlayBD.apk ফাইলটি ডাউনলোড করা যাবে।</p></details>
 <details><summary>রেফারেল বোনাস কীভাবে পাব?</summary><p>রেফারেল প্রোগ্রাম চালু হলে অ্যাপের নিয়ম অনুযায়ী সুবিধা পাওয়া যাবে।</p></details>
 <details><summary>সাপোর্ট কোথায় পাব?</summary><p>অফিশিয়াল যোগাযোগের লিংক প্রকাশ করা হলে এখানে যুক্ত করা হবে।</p></details>
 </div>
@@ -249,10 +254,11 @@ h1{letter-spacing:-1px}
 <section id="download">
 <div class="container">
 <div class="download">
-<img src="https://elitezonebd.github.io/logo.png" alt="Elite Zone Logo" class="download-logo">
+<img src="https://elitezonebd.github.io/logo.png" alt="Elite Zone Logo" class="download-logo" loading="lazy" onerror="this.style.display='none'">
 <h2>Download Elite Zone</h2>
 <p>Elite Zone অ্যাপ ডাউনলোড করতে নিচের বাটনে চাপ দিন।</p>
-<a href="https://elitezonebd.github.io/ElitePlayBD.apk" class="btn" id="downloadBtn">Download APK ↓</a>
+<a href="https://elitezonebd.github.io/ElitePlayBD.apk" download="ElitePlayBD.apk" rel="noopener" class="btn" id="downloadBtn">Download APK ↓</a>
+<div class="download-status" id="downloadStatus" role="status" aria-live="polite"></div>
 </div>
 </div>
 </section>
@@ -276,33 +282,67 @@ h1{letter-spacing:-1px}
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-document.querySelectorAll(".navlinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelector(".navlinks").classList.remove("show");
-  });
+const menuBtn = document.querySelector(".menu");
+const navLinks = document.getElementById("primaryNav");
+
+function setMenuState(open) {
+  navLinks.classList.toggle("show", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = !navLinks.classList.contains("show");
+  setMenuState(isOpen);
 });
 
-/* Prevent repeated taps on the APK download button. */
-const downloadBtn = document.getElementById("downloadBtn");
-let downloadStarted = false;
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setMenuState(false));
+});
 
-downloadBtn.addEventListener("click", function(event) {
-  if (downloadStarted) {
-    event.preventDefault();
-    return;
+document.addEventListener("click", (event) => {
+  if (navLinks.classList.contains("show") && !event.target.closest("nav")) {
+    setMenuState(false);
   }
+});
 
-  downloadStarted = true;
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navLinks.classList.contains("show")) {
+    setMenuState(false);
+    menuBtn.focus();
+  }
+});
+
+const downloadBtn = document.getElementById("downloadBtn");
+const downloadStatus = document.getElementById("downloadStatus");
+let downloadTimer = null;
+
+function resetDownloadBtn(message) {
+  clearTimeout(downloadTimer);
+  downloadBtn.classList.remove("is-downloading");
+  downloadBtn.removeAttribute("aria-disabled");
+  downloadBtn.textContent = "Download APK ↓";
+  if (message) {
+    downloadStatus.textContent = message;
+  }
+}
+
+downloadBtn.addEventListener("click", () => {
+  downloadStatus.textContent = "ডাউনলোড শুরু হচ্ছে... না হলে কয়েক সেকেন্ড পর আবার চেষ্টা করুন।";
   downloadBtn.classList.add("is-downloading");
   downloadBtn.setAttribute("aria-disabled", "true");
   downloadBtn.textContent = "Downloading...";
 
-  setTimeout(() => {
-    downloadStarted = false;
-    downloadBtn.classList.remove("is-downloading");
-    downloadBtn.removeAttribute("aria-disabled");
-    downloadBtn.textContent = "Download APK ↓";
-  }, 8000);
+  clearTimeout(downloadTimer);
+  downloadTimer = setTimeout(() => {
+    resetDownloadBtn("");
+  }, 4000);
+});
+
+window.addEventListener("focus", () => {
+  if (downloadBtn.classList.contains("is-downloading")) {
+    resetDownloadBtn("");
+  }
 });
 </script>
 
